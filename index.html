@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Easy listening for Convo AI English Global success 8</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+/* ===== NỀN TRI THỨC ===== */
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
+      url("https://raw.githubusercontent.com/kayypro4-dev/ai2/main/6122c20a-1609-4841-9427-068299bc6a3d.png");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:#1e293b;
+}
+
+/* ===== HEADER ===== */
+header{
+    text-align:center;
+    padding:40px 20px 20px;
+}
+header h1{
+    font-size:42px;
+    font-weight:800;
+    background:linear-gradient(90deg,#2563eb,#9333ea);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+header p{
+    max-width:820px;
+    margin:auto;
+    font-size:17px;
+}
+
+/* ===== GRID ===== */
+.grid{
+    max-width:1150px;
+    margin:30px auto 60px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:44px;
+}
+
+/* ===== ROBOT ===== */
+.robot{
+    position:relative;
+    text-align:center;
+}
+
+/* robot to hơn */
+.robot img{
+    width:400px;              /* TO HƠN */
+    max-width:100%;
+}
+
+/* ===== BỤNG ROBOT ===== */
+.belly{
+    position:absolute;
+    top:180px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90px;              /* viền */
+    height:90px;
+    background:rgba(255,255,255,0.97);
+    border-radius:8px;
+    padding:1px;              /* padding NHỎ */
+    box-shadow:0 10px 22px rgba(0,0,0,0.22);
+}
+
+/* ===== QR (GIỮ SIZE – VIỀN TRẮNG NHỎ) ===== */
+.qr{
+    width:65px;               /* QR vừa */
+    height:65px;
+    margin:1px auto 1px;      /* viền trắng NHỎ */
+}
+
+/* link trong bụng */
+.belly a{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:#2563eb;
+    text-decoration:none;
+    word-break:break-word;
+}
+
+/* unit */
+.robot h3{
+    margin-top:12px;
+    color:#1e40af;
+    font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 Easy listening for Convo AI English Global success 8</h1>
+    <p>Ứng dụng AI hỗ trợ học sinh lớp 8 rèn luyện kỹ năng nghe Tiếng Anh</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const robotImg =
+"https://raw.githubusercontent.com/kayypro4-dev/ai/main/32fd8aaf-8e3a-40a7-95a9-86a4a5acd439.png";
+
+const units = [
+["Unit 1","https://www.youtube.com/watch?v=JcmfyTGemS8"],
+["Unit 2","https://www.youtube.com/watch?v=y_tKI4HqPoA"],
+["Unit 3","https://www.youtube.com/watch?v=iytoq7NE5qA"],
+["Unit 4","https://www.youtube.com/watch?v=3matbXPBP5Y"],
+["Unit 5","https://www.youtube.com/watch?v=_N0P7qf7A9w"],
+["Unit 6","https://www.youtube.com/watch?v=xyZHE9xPVvw"],
+["Unit 7","https://www.youtube.com/watch?v=SBXWfJUI28I"],
+["Unit 8","https://www.youtube.com/watch?v=GvHv043sTJA"],
+["Unit 9","https://www.youtube.com/watch?v=I8KDubdv2tI"],
+["Unit 10","https://www.youtube.com/watch?v=toicA3YBf6A&t=1s"],
+["Unit 11","https://www.youtube.com/watch?v=rEjKNEQybEk"],
+["Unit 12","https://www.youtube.com/watch?v=HfIwVhmv3g0"]
+];
+
+const grid=document.getElementById("grid");
+
+units.forEach((u,i)=>{
+    const r=document.createElement("div");
+    r.className="robot";
+
+    r.innerHTML=`
+        <img src="${robotImg}">
+        <div class="belly">
+            <div class="qr" id="qr${i}"></div>
+            <a href="${u[1]}" target="_blank">▶ Xem video</a>
+        </div>
+        <h3>${u[0]}</h3>
+    `;
+
+    grid.appendChild(r);
+
+    new QRCode(document.getElementById("qr"+i),{
+        text:u[1],
+        width:90,
+        height:90
+    });
+});
+</script>
+
+</body>
+</html>
+
